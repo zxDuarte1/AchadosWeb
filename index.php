@@ -6,6 +6,16 @@ $controller = new usuarioController();
 $action = $_GET['action'] ?? 'index';
 switch ($action) {
 
+    case 'catalogo':
+        $controller->catalogo();
+        break;
+    case 'detalhes':
+        $controller->detalhes();
+        break;
+    case 'solicitacao':
+        $controller->solicitacao();
+        break;
+
     case 'login':
         $controller->loginLocation();
         break;
@@ -14,6 +24,7 @@ switch ($action) {
         break;
     case 'criarUsuario':
         $controller->criarUsuario();
+        break;
     case 'register':
         $controller->registerLocation();
         break;

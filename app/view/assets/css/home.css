@@ -89,6 +89,7 @@ button:active {
     display: flex;
     justify-content: center;
     gap: 60px;
+    width: 100%;
     padding: 80px 40px;
     flex-wrap: wrap;
     margin-top: 40px;
@@ -129,4 +130,10 @@ button:active {
     font-size: 25px;
     border: none;
     transition: all 0.9s ease;
+}
+
+@media (max-width: 768px) {
+    #HowItWorks {
+        display: grid;
+    }
 }

@@ -61,7 +61,10 @@ body {
 }
 
 .painel_login button {
-    background-color: #415a77;
+    background-color: #1e334b;
+    font-family: "Caacupe One", sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
     color: white;
     border: none;
     border-radius: 20px;
@@ -71,7 +74,8 @@ body {
 }
 
 .painel_login button:hover {
-    background-color: #778da9;
+    background-color: #39495f;
+    scale: 1.1;
 }
 .painel_login a {
     color: #e0e1dd;

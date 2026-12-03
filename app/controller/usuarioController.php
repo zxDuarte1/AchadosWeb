@@ -17,7 +17,7 @@ class UsuarioController
             header('Location: index.php?action=dashboard');
             exit;
         }
-        include __DIR__ . "../../view/public/home.php";
+        include __DIR__ . "/../view/public/home.php";
     }
     public function loginLocation()
     {
@@ -25,7 +25,22 @@ class UsuarioController
             header('Location: index.php?action=dashboard');
             exit;
         }
-        include __DIR__ . "../../view/auth/login.php";
+        include __DIR__ . "/../view/auth/login.php";
+    }
+
+    public function catalogo()
+    {
+        include __DIR__ . "/../view/public/catalogo.php";
+    }
+
+    public function detalhes()
+    {
+        include __DIR__ . "/../view/public/detalhes.php";
+    }
+
+    public function solicitacao()
+    {
+        include __DIR__ . "/../view/public/solicitacao.php";
     }
     public function registerLocation()
     {
@@ -33,15 +48,15 @@ class UsuarioController
             header('Location: index.php?action=dashboard');
             exit;
         }
-        include __DIR__ . "../../view/auth/register.php";
+        include __DIR__ . "/../view/auth/register.php";
     }
     public function dashboardLocation()
     {
         if (!isset($_SESSION['id'])) {
-            header('Location: index.php?action=dashboard');
+            header('Location: index.php?action=login');
             exit;
         }
-        include __DIR__ . "../../view/public/dashboard.php";
+        include __DIR__ . "/../view/public/dashboard.php";
     }
     public function logout()
     {
@@ -64,7 +79,8 @@ class UsuarioController
 
         if (empty($email) || empty($senha)) {
             $erro = "Preencha seu email e senha!";
-            include __DIR__ . '../../view/auth/login.php';
+            include __DIR__ . '/../view/auth/login.php';
+            return;
         }
 
         $usuario = $this->usuarioModel->buscarPorEmail($email);
@@ -78,8 +94,8 @@ class UsuarioController
         }
 
         $erro = "E-email ou senha estão incoprretas!";
-        echo ($erro);
-        include __DIR__ . '../../view/auth/login.php';
+        include __DIR__ . '/../view/auth/login.php';
+        return;
     }
 
     public function criarUsuario()
@@ -94,7 +110,7 @@ class UsuarioController
 
         if (empty($nome) || empty($email) || empty($senha)) {
             $erro = "Preencha todos os campos!";
-            include __DIR__ . '../../view/auth/register.php';
+            include __DIR__ . '/../view/auth/register.php';
             exit;
         }
 
@@ -107,7 +123,8 @@ class UsuarioController
         }
 
         $erro = "Erro na criação do usuario (E-mail já existente)!";
-        echo ($erro);
+        include __DIR__ . '/../view/auth/register.php';
+        return;
     }
 
 

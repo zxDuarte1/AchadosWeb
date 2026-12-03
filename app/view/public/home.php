@@ -24,31 +24,36 @@
 
     <div id="SubTitle">
         <h2>Perdeu alguma coisa?</h2>
-        <p>Cadastre ou encontre itens perdidos no campus de forma rápida e simples.</p>
+        <p>Solicite devolução do seu objeto de forma simples e rápida! </p>
     </div>
 
     <div id="Button">
-        <a href="index.php?action=login">
+        <a href="index.php?action=catalogo">
             <button type="button">Vamos Achar</button>
         </a>
     </div>
 
     <section id="HowItWorks">
+
         <div class="step">
             <span class="step-number">01</span>
-            <h3>Cadastre</h3>
-            <p>Registre o item perdido ou encontrado com uma foto e descrição.</p>
-        </div>
-        <div class="step">
-            <span class="step-number">02</span>
             <h3>Busque</h3>
             <p>Procure na lista de itens cadastrados por outros usuários.</p>
         </div>
+
+        <div class="step">
+
+            <span class="step-number">02</span>
+            <h3>Solicite</h3>
+            <p>Realize uma solicitação de devolução do objeto perdido.</p>
+        </div>
+
         <div class="step">
             <span class="step-number">03</span>
             <h3>Encontre</h3>
-            <p>Entre em contato e recupere o que é seu.</p>
+            <p>Devolva um item achado para a institução colocar na lista.</p>
         </div>
+
     </section>
 
 
