@@ -81,3 +81,17 @@ body {
     color: #e0e1dd;
     text-decoration: none;
 }
+select {
+    width: 100%;
+    height: 40px;
+    padding: 0 15px;
+    
+
+    border: none;
+    border-radius: 20px;
+    outline: none;
+
+    font-size: 16px;
+
+    
+}

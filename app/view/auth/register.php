@@ -15,7 +15,7 @@
         <p>Carregando...</p>
     </div>
     <div class="painel_login">
-        <h2>Registrar-se</h2>
+        <h2>Registrar Usuario</h2>
 
         <form action="index.php?action=criarUsuario" method="POST">
             <label for="nome_id">Nome</label>
@@ -24,9 +24,16 @@
             <label for="email_id">Email</label>
             <input type="email" name="email" id="email_id" required>
 
+            <label for="cargo">Escolha um cargo:</label>
+            <select id="cargo" name="cargo">
+            <option value="">Selecione...</option>
+            <option value="admin">Administrador</option>
+            <option value="gerente">Gerente</option>
+        </select>
+
             <label for="senha_id">Senha</label>
             <input type="password" name="senha" id="senha_id" required>
-            <a href="index.php?action=login">Já tem conta? faça login</a>
+
             <button type="submit">Confirmar</button>
         </form>
     </div>
