@@ -6,7 +6,7 @@ class Database {
     private $senha = "";
     private $banco = "achadosweb";
 
-    public $conn = '';
+    public mysqli $conn;
 
     public function conectar(){
         $this->conn = new mysqli($this->host, $this->username, $this->senha, $this->banco);

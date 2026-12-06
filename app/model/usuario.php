@@ -4,7 +4,7 @@ require_once __DIR__ . '../../config/database.php';
 
 class Usuario
 {
-    private $conn;
+    private mysqli $conn;
 
     public function __construct()
     {

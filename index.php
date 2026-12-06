@@ -1,7 +1,10 @@
 <?php
 session_start();
 require_once __DIR__ . '/app/controller/usuarioController.php';
-$controller = new usuarioController();
+require_once __DIR__ . '/app/controller/solicitacaoController.php';
+
+$controller = new UsuarioController();
+$solicitacaoController = new SolicitacaoController();
 
 $action = $_GET['action'] ?? 'index';
 switch ($action) {
@@ -16,6 +19,27 @@ switch ($action) {
         $controller->solicitacao();
         break;
 
+    // ===== Solicitações (SolicitacaoController) =====
+    case 'enviar_solicitacao':
+        $solicitacaoController->enviar();
+        break;
+    case 'solicitacoes':
+        $solicitacaoController->listar();
+        break;
+    case 'solicitacao_detalhes':
+        $solicitacaoController->detalhesSolicitacao();
+        break;
+    case 'aprovar_solicitacao':
+        $solicitacaoController->aprovar();
+        break;
+    case 'rejeitar_solicitacao':
+        $solicitacaoController->rejeitar();
+        break;
+    case 'registrar_entrega':
+        $solicitacaoController->registrarEntrega();
+        break;
+
+    // ===== Usuários =====
     case 'login':
         $controller->loginLocation();
         break;
