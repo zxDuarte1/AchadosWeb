@@ -38,22 +38,34 @@ CREATE TABLE objetos (
 
 CREATE TABLE solicitacoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-
     objeto_id INT NOT NULL,
-
-    nome_solicitante VARCHAR(150) NOT NULL,
-
+    nome_solicitante VARCHAR(100) NOT NULL,
     contato VARCHAR(150) NOT NULL,
-
-    vinculo VARCHAR(100) NOT NULL,
-
-    justificativa TEXT NOT NULL,
+    vinculo VARCHAR(50) NOT NULL,
+    justificativa VARCHAR(500) NOT NULL,
 
     status ENUM(
-        'Pendente',
-        'Aprovada',
-        'Atendida',
-        'Recusada'
-    ) DEFAULT 'Pendente',
+        'pendente',
+        'aprovada',
+        'rejeitada',
+        'atendida'
+    ) NOT NULL DEFAULT 'pendente',
 
-    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    data_envio DATETIME DEFAULT CURRENT_TIMESTAMP,
+    data_devolucao DATETIME NULL,
+    analisado_por INT NULL,
+    data_analise DATETIME NULL,
+
+    FOREIGN KEY (objeto_id)
+        REFERENCES objetos(id),
+
+    FOREIGN KEY (analisado_por)
+        REFERENCES usuarios(id)
+        ON DELETE SET NULL
+);
+
+SHOW TABLES;
+
+DESCRIBE usuarios;
+DESCRIBE objetos;
+DESCRIBE solicitacoes;
