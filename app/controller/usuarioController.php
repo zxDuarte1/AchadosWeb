@@ -85,7 +85,7 @@ class UsuarioController
 
         $usuario = $this->usuarioModel->buscarPorEmail($email);
 
-        if ($usuario && password_verify($senha, $usuario['senha'])) {
+        if ($usuario && password_verify($senha, $usuario['senha_hash'])) {
             session_regenerate_id(true);
             $_SESSION['id'] = $usuario['id'];
             $_SESSION['nome'] = $usuario['nome'];

@@ -4,7 +4,7 @@ create database achadosweb;
 use achadosweb;
 
 CREATE TABLE usuarios (
-    id int auto_incremente primary key,
+    id int auto_increment primary key,
     nome VARCHAR(100) not null,
     email VARCHAR(150) not null,
     senha_hash VARCHAR(255) not null,
@@ -63,6 +63,11 @@ CREATE TABLE solicitacoes (
         REFERENCES usuarios(id)
         ON DELETE SET NULL
 );
+
+
+INSERT INTO usuarios (nome, email, senha_hash, perfil)
+VALUES ('Fulano', 'fulano@email.com', '$2y$10$OAZzqz4z.VF..MVQxVGI5Oa66T5c9/K4AQGawYF0QIS3h.CjWHyhC', 'funcionario');
+
 
 SHOW TABLES;
 

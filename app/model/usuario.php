@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '../../config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
 class Usuario
 {
@@ -14,7 +14,7 @@ class Usuario
 
     public function buscarPorEmail($email)
     {
-        $sql = "SELECT * FROM users WHERE email = ?";
+        $sql = "SELECT * FROM usuarios WHERE email = ?";
         $stmt = $this->conn->prepare($sql);
 
         $stmt->bind_param("s", $email);
@@ -24,18 +24,16 @@ class Usuario
         return $resultado->fetch_assoc();
     }
 
-    public function criarUsuario($nome, $email, $senha)
+    public function criarUsuario($nome, $email, $senha, $perfil = 'funcionario')
     {
-        $sql = "INSERT INTO users (nome , email, senha) VALUES( ?, ?, ?)";
+        $sql = "INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES (?, ?, ?, ?)";
 
-        $senha = password_hash($senha, PASSWORD_DEFAULT);
+        $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
         $stmt = $this->conn->prepare($sql);
-
-        $stmt->bind_param("sss", $nome, $email, $senha);
+        $stmt->bind_param("ssss", $nome, $email, $senhaHash, $perfil);
 
         $resultado = $stmt->execute();
-
         $stmt->close();
 
         return $resultado;

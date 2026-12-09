@@ -14,8 +14,9 @@
         <div class="spinner"></div>
         <p>Carregando...</p>
     </div>
+    <div id="btn-voltar"><button><a href="index.php?action=catalogo">←</a></button></div>
     <div class="painel_login">
-        <h2>Login</h2>
+        <h2>Login - Administrativo</h2>
 
         <form action="index.php?action=autenticar" method="POST">
             <label for="email_id">Email</label>
@@ -23,7 +24,6 @@
 
             <label for="senha_id">Senha</label>
             <input type="password" name="senha" id="senha_id" required>
-            <a href="index.php?action=register">Não tem conta? Registre-se</a>
             <button class = "btn-confirmar" type="submit">CONFIRMAR</button>
         </form>
     </div>

@@ -2,9 +2,11 @@
 session_start();
 require_once __DIR__ . '/app/controller/usuarioController.php';
 require_once __DIR__ . '/app/controller/solicitacaoController.php';
+require_once __DIR__ . '/app/controller/ObjetoController.php';
 
 $controller = new UsuarioController();
 $solicitacaoController = new SolicitacaoController();
+$objetoController = new ObjetoController();
 
 $action = $_GET['action'] ?? 'index';
 switch ($action) {
@@ -59,8 +61,19 @@ switch ($action) {
         $controller->logout();
         break;
 
+
+    // ===== Objeto =====
+
+    case 'cadastrarObjeto':
+        $objetoController -> cadastroObjeto();
+        break;
+
+
+
+
     default:
         $controller->index();
         break;
+
 }
 ?>

@@ -21,7 +21,6 @@
     <main class="pagina">
         <div class="cabecalho">
             <h1>Olá, <?= htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8') ?></h1>
-            <p>Demonstração do painel. Use dados fictícios. As alterações ficam nesta aba.</p>
         </div>
 
         <section class="painel-grade" aria-label="Indicadores">
@@ -36,38 +35,44 @@
 
         <section id="objetos" class="painel-secao">
             <h2>Cadastrar objeto encontrado</h2>
-            <form id="cadastro-objeto">
+            <form id="cadastro-objeto" method="POST" action="index.php?action=cadastrarObjeto" enctype="multipart/form-data">
                 <div class="painel-campos">
-                    <div class="campo">
-                        <label for="objeto-nome">Nome do objeto</label>
-                        <input id="objeto-nome" name="nome" maxlength="100" required>
-                    </div>
-                    <div class="campo">
-                        <label for="objeto-categoria">Categoria</label>
-                        <select id="objeto-categoria" name="categoria" required>
-                            <option value="">Selecione</option>
-                            <option>Material escolar</option>
-                            <option>Eletrônicos</option>
-                            <option>Acessórios</option>
-                            <option>Outro</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="objeto-local">Local encontrado</label>
-                        <input id="objeto-local" name="local" placeholder="Ex.: Biblioteca" maxlength="100" required>
-                    </div>
-                    <div class="campo">
-                        <label for="objeto-data">Data em que foi encontrado</label>
-                        <input id="objeto-data" name="data" type="date" required>
-                    </div>
+                <div class="campo">
+                    <label for="objeto-nome">Nome do objeto</label>
+                    <input id="objeto-nome" name="nome" maxlength="100" required value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>">
+                    
+                </div>
+                <div class="campo">
+                    <label for="objeto-categoria">Categoria</label>
+                    <select id="objeto-categoria" name="categoria" required>
+                        <option value="">Selecione</option>
+                        <?php foreach (['Material', 'Eletrônicos', 'Acessórios', 'Outro'] as $opcao): ?>
+                            <option value="<?= $opcao ?>">
+                                <?= $opcao ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="objeto-local">Local encontrado</label>
+                    <input id="objeto-local" name="local" placeholder="Ex.: Biblioteca" maxlength="100" required
+                        value="<?= htmlspecialchars($_POST['local'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                </div>
+                <div class="campo">
+                    <label for="objeto-data">Data em que foi encontrado</label>
+                    <input id="objeto-data" name="dataEncontrado" type="date" required
+                        value="<?= htmlspecialchars($_POST['dataEncontrado'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                </div>
                 </div>
                 <div class="campo">
                     <label for="objeto-descricao">Descrição</label>
-                    <textarea id="objeto-descricao" name="descricao" maxlength="500" required></textarea>
+                    <textarea id="objeto-descricao" name="descricao" maxlength="500" required
+                        value="<?= htmlspecialchars($_POST['descricao'] ?? '') ?>"></textarea>
                 </div>
                 <div class="campo">
                     <label for="objeto-foto">Foto opcional (JPG, PNG ou WebP, até 1 MB)</label>
-                    <input id="objeto-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+                    <input id="objeto-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp"
+                        value="<?= htmlspecialchars($_POST['foto'] ?? '') ?>">
                 </div>
                 <button type="submit">Cadastrar objeto</button>
                 <p id="mensagem-cadastro" class="painel-mensagem" role="status"></p>

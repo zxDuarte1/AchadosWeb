@@ -6,9 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Objetos encontrados | AchadosWeb</title>
     <link rel="stylesheet" href="app/view/assets/css/catalogo.css">
+    <link rel="stylesheet" href="app/view/assets/css/loading.css">
 </head>
 
 <body>
+
+    <div id="loading-screen" class="active">
+        <div class="spinner"></div>
+        <p>Carregando...</p>
+    </div>
     <header class="topo"><a class="marca" href="index.php"><span class="marca-icone">⌕</span>AchadosWeb</a>
         <nav><a href="index.php">Início</a><a class="ativo" href="index.php?action=catalogo">Objetos encontrados</a><a
                 href="index.php?action=login">Área da equipe</a></nav><a class="botao"
@@ -58,6 +64,8 @@
         </section>
     </main>
     <footer class="rodape">AchadosWeb · Gestão de objetos perdidos e encontrados</footer>
+
+    <script src="app/view/assets/js/loading.js"></script>
 </body>
 
 </html>
