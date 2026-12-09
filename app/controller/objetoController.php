@@ -88,7 +88,7 @@ class ObjetoController
 
         }
 
-        $objeto = $this->objetoModel->criarObjeto($nome, $descricao, $categoria, $local, $dataEncontrado, $foto, 'disponivel', $id_funcionario);
+        $objeto = $this->objetoModel->criarObjeto($nome,$categoria,$local,$dataEncontrado,$descricao,$foto,'Disponível',$id_funcionario);
         header("Location: index.php?action=dashboard");
         exit;
 
