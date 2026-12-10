@@ -69,9 +69,6 @@ switch ($action) {
         $objetoController->cadastroObjeto();
         break;
 
-    case 'dashboard_equipe':
-        $solicitacaoController->dashboard();
-        break;
     default:
         $controller->index();
         break;

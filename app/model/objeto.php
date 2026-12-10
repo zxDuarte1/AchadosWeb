@@ -11,13 +11,17 @@ class Objeto
         $this->conn = $db->conectar();
     }
     #Função para criar objetos.
-    public function criarObjeto($nome, $categoria, $local_encontrado, $data_achado, $descricao, $imagem, $status, $usuario_id)
+    public function criarObjeto($nome, $categoria, $local_encontrado, $data_achado
+    , $descricao, $imagem, $status, $usuario_id)
     {
-        $sql = "INSERT INTO objetos(nome,categoria,local_encontrado,data_achado,descricao,imagem,status,usuario_id) values(?,?,?,?,?,?,?,?)";
+        $sql = "INSERT INTO objetos
+        (nome,categoria,local_encontrado,data_achado,descricao,imagem,status,usuario_id)
+         values(?,?,?,?,?,?,?,?)";
 
         $stmt = $this->conn->prepare($sql);
 
-        $stmt->bind_param("sssssssi", $nome, $categoria, $local_encontrado, $data_achado, $descricao, $imagem, $status, $usuario_id);
+        $stmt->bind_param("sssssssi", $nome, $categoria, $local_encontrado, $data_achado, $descricao
+        , $imagem, $status, $usuario_id);
 
         $resultado = $stmt->execute();
 

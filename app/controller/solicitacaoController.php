@@ -85,20 +85,12 @@ class SolicitacaoController
     public function listar()
     {
         $this->exigirLogin();
-        header('Location: index.php?action=dashboard_equipe');
-        exit;
-    }
-
-
-
-    public function dashboard()
-    {
-        $this->exigirLogin();
 
         $solicitacoes = $this->solicitacaoModel->listarTodas('pendente');
 
         include __DIR__ . '/../view/public/dashboard.php';
     }
+
 
     public function detalhesSolicitacao()
     {
@@ -153,7 +145,7 @@ class SolicitacaoController
         $id = (int) ($_POST['id'] ?? 0);
 
         if ($id <= 0) {
-            header('Location: index.php?action=dashboard_equipe');
+            header('Location: index.php?action=solicitacoes');
             exit;
         }
 
