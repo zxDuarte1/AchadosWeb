@@ -72,10 +72,6 @@ switch ($action) {
     case 'dashboard_equipe':
         $solicitacaoController->dashboard();
         break;
-
-
-
-
     default:
         $controller->index();
         break;

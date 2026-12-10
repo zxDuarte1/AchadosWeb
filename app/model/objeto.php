@@ -30,7 +30,7 @@ class Objeto
     {
         $sql = "SELECT * FROM objetos o
             WHERE NOT EXISTS (
-                SELECT 1
+                SELECT *
                 FROM solicitacoes s
                 WHERE s.objeto_id = o.id
                 AND s.status IN ('aprovada', 'atendida')
@@ -48,8 +48,10 @@ class Objeto
     }
     #Com fetch_all Traz todas as linhas da consulta.
     #Com fetch_assoc traz apenas uma linha por vez.
-    #MYSQLI_ASSOC: usa os nomes das colunas do banco como chaves do array (em vez de índices numéricos 0, 1, 2....)
+    #MYSQLI_ASSOC: usa os nomes das colunas do banco 
+    #como chaves do array (em vez de índices numéricos 0, 1, 2....)
     #Função para buscar Por ID.
+
     public function buscarPorId($id)
     {
         $sql = "SELECT * FROM objetos WHERE id = ?";
