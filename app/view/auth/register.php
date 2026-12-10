@@ -14,6 +14,9 @@
         <div class="spinner"></div>
         <p>Carregando...</p>
     </div>
+    <?php if (!empty($erro)): ?>
+        <div class="aviso"><?= htmlspecialchars($erro) ?></div>
+    <?php endif; ?>
     <div class="painel_login">
         <h2>Registrar Usuario</h2>
 
@@ -26,10 +29,10 @@
 
             <label for="cargo">Escolha um cargo:</label>
             <select id="cargo" name="cargo">
-            <option value="">Selecione...</option>
-            <option value="admin">Administrador</option>
-            <option value="gerente">Gerente</option>
-        </select>
+                <option value="">Selecione...</option>
+                <option value="admin">Administrador</option>
+                <option value="gerente">Gerente</option>
+            </select>
 
             <label for="senha_id">Senha</label>
             <input type="password" name="senha" id="senha_id" required>

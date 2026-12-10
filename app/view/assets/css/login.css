@@ -71,11 +71,12 @@ body {
     padding: 12px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    transition: transform 0.2s ease;
 }
 
 .painel_login button:hover {
     background-color: #39495f;
-    scale: 1.1;
+    scale: calc(1.05);
 }
 .painel_login a {
     color: #e0e1dd;

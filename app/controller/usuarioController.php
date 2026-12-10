@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../model/usuario.php";
+require_once __DIR__ . "/../model/solicitacao.php";
 
 class UsuarioController
 {
@@ -44,8 +45,8 @@ class UsuarioController
     }
     public function registerLocation()
     {
-        if (isset($_SESSION['id'])) {
-            header('Location: index.php?action=dashboard');
+        if (!isset($_SESSION['id'])) {
+            header('Location: index.php?action=register');
             exit;
         }
         include __DIR__ . "/../view/auth/register.php";
@@ -56,6 +57,10 @@ class UsuarioController
             header('Location: index.php?action=login');
             exit;
         }
+
+        $solicitacaoModel = new Solicitacao();
+        $solicitacoes = $solicitacaoModel->listarTodas('pendente');
+
         include __DIR__ . "/../view/public/dashboard.php";
     }
     public function logout()
@@ -93,7 +98,7 @@ class UsuarioController
             exit;
         }
 
-        $erro = "E-email ou senha estão incoprretas!";
+        $erro = "E-email ou senha estão incorretas!";
         include __DIR__ . '/../view/auth/login.php';
         return;
     }

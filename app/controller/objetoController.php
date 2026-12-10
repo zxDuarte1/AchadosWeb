@@ -39,7 +39,7 @@ class ObjetoController
             return;
         }
 
-        if (mb_strlen($nome) > 100 || mb_strlen($descricao) > 500|| mb_strlen($local) > 100 ) {
+        if (mb_strlen($nome) > 100 || mb_strlen($descricao) > 500 || mb_strlen($local) > 100) {
             $erro = "Limite de caracteres atingido! Nome e local(100), Descrição(500)";
             include __DIR__ . '/../view/private/dashboard.php';
             return;
@@ -48,50 +48,66 @@ class ObjetoController
 
         if (!in_array($categoria, $categoriasPermitidas, true)) {
             $erro = "Categoria inválida.";
-            include __DIR__ . '/../view/private/dashboard.php';
+            include __DIR__ . '/../view/public/dashboard.php';
             return;
         }
         $data = DateTime::createFromFormat('!Y-m-d', $dataEncontrado);
 
         if (!$data || $data->format('Y-m-d') !== $dataEncontrado) {
             $erro = "Data inválida.";
-            include __DIR__ . '/../view/private/dashboard.php';
+            include __DIR__ . '/../view/public/dashboard.php';
             return;
         } elseif ($data > new DateTime('today')) {
             $erro = "Data não pode ser futura.";
-            include __DIR__ . '/../view/private/dashboard.php';
+            include __DIR__ . '/../view/public/dashboard.php';
             return;
         }
 
-        if ($foto !== null && $foto['error'] !== UPLOAD_ERR_NO_FILE) {
+        $caminhoFoto = null;
 
-            if ($foto['error'] !== UPLOAD_ERR_OK || $foto['size'] > 1048576) {
-                $erro = "Erro ao enviar a foto Ou A foto deve ter no máximo 1 MB.";
-                include __DIR__ . '/../view/private/dashboard.php';
-                return;
-            } else {
-                $finfo = new finfo(FILEINFO_MIME_TYPE);
-                $tipo = $finfo->file($foto['tmp_name']);
+        if ($foto !== null && $foto['error'] === UPLOAD_ERR_OK) {
 
-                $tiposPermitidos = [
-                    'image/jpeg',
-                    'image/png',
-                    'image/webp'
-                ];
+            $pasta = __DIR__ . '/../view/assets/images/';
 
-                if (!in_array($tipo, $tiposPermitidos, true)) {
-                    $erro = "Formato de imagem não permitido.";
-                    include __DIR__ . '/../view/private/dashboard.php';
-                    return;
-                }
-            }
+            $extensao = pathinfo($foto['name'], PATHINFO_EXTENSION);
 
+            $nomeFoto = uniqid() . '.' . $extensao;
+
+            move_uploaded_file($foto['tmp_name'], $pasta . $nomeFoto);
+
+            $caminhoFoto = 'app/view/assets/images/' . $nomeFoto;
         }
 
-        $objeto = $this->objetoModel->criarObjeto($nome,$categoria,$local,$dataEncontrado,$descricao,$foto,'Disponível',$id_funcionario);
+        $objeto = $this->objetoModel->criarObjeto($nome, $categoria, $local, $dataEncontrado, $descricao, $caminhoFoto, 'Disponível', $id_funcionario);
         header("Location: index.php?action=dashboard");
         exit;
 
     }
+
+    public function listarObjetos()
+    {
+        $objetos = $this->objetoModel->listarObjetos();
+
+        include __DIR__ . '/../view/public/catalogo.php';
+    }
+
+    public function detalhesObjeto()
+{
+    if (!isset($_GET['id'])) {
+        header('Location: index.php?action=catalogo');
+        exit;
+    }
+
+    $id = (int) $_GET['id'];
+
+    $objeto = $this->objetoModel->buscarPorId($id);
+
+    if (!$objeto) {
+        header('Location: index.php?action=catalogo');
+        exit;
+    }
+
+    include __DIR__ . '/../view/public/detalhes.php';
+}
 }
 ?>

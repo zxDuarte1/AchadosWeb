@@ -12,14 +12,15 @@ $action = $_GET['action'] ?? 'index';
 switch ($action) {
 
     case 'catalogo':
-        $controller->catalogo();
+        $objetoController->listarObjetos();
         break;
     case 'detalhes':
-        $controller->detalhes();
+        $objetoController->detalhesObjeto();
         break;
     case 'solicitacao':
         $controller->solicitacao();
         break;
+
 
     // ===== Solicitações (SolicitacaoController) =====
     case 'enviar_solicitacao':
@@ -28,7 +29,7 @@ switch ($action) {
     case 'solicitacoes':
         $solicitacaoController->listar();
         break;
-    case 'solicitacao_detalhes':
+    case 'detalhes_solicitacao':
         $solicitacaoController->detalhesSolicitacao();
         break;
     case 'aprovar_solicitacao':
@@ -65,7 +66,11 @@ switch ($action) {
     // ===== Objeto =====
 
     case 'cadastrarObjeto':
-        $objetoController -> cadastroObjeto();
+        $objetoController->cadastroObjeto();
+        break;
+
+    case 'dashboard_equipe':
+        $solicitacaoController->dashboard();
         break;
 
 

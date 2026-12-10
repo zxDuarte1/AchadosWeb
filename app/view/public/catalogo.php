@@ -37,30 +37,48 @@
                 <option>Quadra</option>
             </select><button type="button">Buscar</button></form>
         <section class="grade">
-            <article class="cartao">
-                <div class="imagem"><img src="app/view/assets/images/mochila.jpg" alt="Mochila azul encontrada"></div>
-                <div class="conteudo"><span class="status">Disponível</span>
-                    <h2>Mochila azul</h2>
-                    <p class="meta">Material escolar · Biblioteca</p><a class="botao botao-secundario"
-                        href="index.php?action=detalhes">Ver detalhes</a>
-                </div>
-            </article>
-            <article class="cartao">
-                <div class="imagem"><img src="app/view/assets/images/fone.webp" alt="Fone de ouvido encontrado"></div>
-                <div class="conteudo"><span class="status">Disponível</span>
-                    <h2>Fone de ouvido</h2>
-                    <p class="meta">Eletrônicos · Bloco B</p><a class="botao botao-secundario"
-                        href="index.php?action=detalhes">Ver detalhes</a>
-                </div>
-            </article>
-            <article class="cartao">
-                <div class="imagem"><img src="app/view/assets/images/chaves.jpg" alt="Chaves encontradas"></div>
-                <div class="conteudo"><span class="status">Disponível</span>
-                    <h2>Chave com chaveiro</h2>
-                    <p class="meta">Acessórios · Quadra</p><a class="botao botao-secundario"
-                        href="index.php?action=detalhes">Ver detalhes</a>
-                </div>
-            </article>
+
+<?php foreach ($objetos as $objeto): ?>
+
+    <article class="cartao">
+
+        <div class="imagem">
+            <?php if (!empty($objeto['imagem'])): ?>
+                <img src="<?= htmlspecialchars($objeto['imagem']) ?>"
+                     alt="<?= htmlspecialchars($objeto['nome']) ?>">
+            <?php else: ?>
+                <img src="app/view/assets/images/sem-foto.png"
+                     alt="Objeto sem foto">
+            <?php endif; ?>
+        </div>
+
+        <div class="conteudo">
+
+            <span class="status">
+                <?= htmlspecialchars($objeto['status']) ?>
+            </span>
+
+            <h2>
+                <?= htmlspecialchars($objeto['nome']) ?>
+            </h2>
+
+            <p class="meta">
+                <?= htmlspecialchars($objeto['categoria']) ?>
+                ·
+                <?= htmlspecialchars($objeto['local_encontrado']) ?>
+            </p>
+
+            <a class="botao botao-secundario"
+               href="index.php?action=detalhes&id=<?= $objeto['id'] ?>">
+                Ver detalhes
+            </a>
+
+        </div>
+
+    </article>
+
+<?php endforeach; ?>
+
         </section>
     </main>
     <footer class="rodape">AchadosWeb · Gestão de objetos perdidos e encontrados</footer>

@@ -23,7 +23,7 @@ class SolicitacaoController
     private function exigirPost()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: index.php?action=dashboard');
+            header('Location: index.php?action=dashboard_equipe');
             exit;
         }
     }
@@ -38,10 +38,10 @@ class SolicitacaoController
             exit;
         }
 
-        $objetoId      = (int) $_POST['objeto_id'];
-        $nome          = trim($_POST['nome']);
-        $contato       = trim($_POST['contato']);
-        $vinculo       = trim($_POST['vinculo']);
+        $objetoId = (int) $_POST['objeto_id'];
+        $nome = trim($_POST['nome']);
+        $contato = trim($_POST['contato']);
+        $vinculo = trim($_POST['vinculo']);
         $justificativa = trim($_POST['justificativa']);
 
         if ($objetoId <= 0 || $nome === '' || $contato === '' || $vinculo === '' || $justificativa === '') {
@@ -85,16 +85,19 @@ class SolicitacaoController
     public function listar()
     {
         $this->exigirLogin();
+        header('Location: index.php?action=dashboard_equipe');
+        exit;
+    }
 
-        $statusValidos = ['pendente', 'aprovada', 'rejeitada', 'atendida'];
-        $status = $_GET['status'] ?? null;
 
-        if ($status !== null && !in_array($status, $statusValidos, true)) {
-            $status = null;
-        }
 
-        $solicitacoes = $this->solicitacaoModel->listarTodas($status);
-        include __DIR__ . '/../view/admin/solicitacoes.php';
+    public function dashboard()
+    {
+        $this->exigirLogin();
+
+        $solicitacoes = $this->solicitacaoModel->listarTodas('pendente');
+
+        include __DIR__ . '/../view/public/dashboard.php';
     }
 
     public function detalhesSolicitacao()
@@ -105,11 +108,11 @@ class SolicitacaoController
         $solicitacao = $this->solicitacaoModel->buscarPorId($id);
 
         if (!$solicitacao) {
-            header('Location: index.php?action=solicitacoes');
+            header('Location: index.php?action=dashboard_equipe');
             exit;
         }
 
-        include __DIR__ . '/../view/admin/solicitacao_detalhes.php';
+        include __DIR__ . '/../view/p/solicitacao_detalhes.php';
     }
 
     public function aprovar()
@@ -130,14 +133,15 @@ class SolicitacaoController
         $id = (int) ($_POST['id'] ?? 0);
 
         if ($id <= 0) {
-            header('Location: index.php?action=solicitacoes');
+            header('Location: index.php?action=dashboard_equipe');
             exit;
+
         }
 
         $ok = $this->solicitacaoModel->analisar($id, $status, $_SESSION['id']);
 
         $resultado = $ok ? 'ok' : 'erro';
-        header("Location: index.php?action=solicitacoes&resultado=$resultado");
+        header("Location: index.php?action=dashboard_equipe&resultado=$resultado");
         exit;
     }
 
@@ -149,14 +153,14 @@ class SolicitacaoController
         $id = (int) ($_POST['id'] ?? 0);
 
         if ($id <= 0) {
-            header('Location: index.php?action=solicitacoes');
+            header('Location: index.php?action=dashboard_equipe');
             exit;
         }
 
         $ok = $this->solicitacaoModel->marcarComoAtendida($id);
 
         $resultado = $ok ? 'ok' : 'erro';
-        header("Location: index.php?action=solicitacoes&resultado=$resultado");
+        header("Location: index.php?action=dashboard_equipe&resultado=$resultado");
         exit;
     }
 }

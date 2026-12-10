@@ -59,13 +59,16 @@ class Solicitacao
 
     public function listarPorObjeto($objetoId)
     {
-        $sql = "SELECT * FROM solicitacoes WHERE objeto_id = ? ORDER BY data_envio DESC";
-        $stmt = $this->conn->prepare($sql);
+        $sql = "SELECT * FROM solicitacoes 
+            WHERE objeto_id = ? AND status = 'pendente'
+            ORDER BY data_envio DESC";
 
+        $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $objetoId);
         $stmt->execute();
 
         $resultado = $stmt->get_result();
+
         return $resultado->fetch_all(MYSQLI_ASSOC);
     }
 

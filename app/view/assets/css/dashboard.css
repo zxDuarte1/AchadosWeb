@@ -74,7 +74,30 @@
     outline: 2px solid #c1d9ef;
     outline-offset: 3px;
 }
+.topo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.linha-solicitacao {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 14px;
+    padding: 20px;
+    border: 1px solid var(--azul-destaque);
+    border-radius: 20px;
+    background: var(--azul-card);
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
 
+#lista-solicitacoes {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--azul-destaque) transparent;
+}
 @media (max-width: 540px) {
     .painel-campos {
         grid-template-columns: minmax(0, 1fr);

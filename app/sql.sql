@@ -22,11 +22,11 @@ CREATE TABLE objetos (
     imagem VARCHAR(255),
 
     status ENUM(
-        'Disponível',
-        'Em análise',
-        'Reservado',
-        'Devolvido'
-    ) DEFAULT 'Disponível',
+        'disponivel',
+        'analise',
+        'reservado',
+        'devolvido'
+    ) DEFAULT 'disponivel',
 
     usuario_id INT,
 
@@ -66,7 +66,7 @@ CREATE TABLE solicitacoes (
 
 
 INSERT INTO usuarios (nome, email, senha_hash, perfil)
-VALUES ('Fulano', 'fulano@email.com', '$2y$10$OAZzqz4z.VF..MVQxVGI5Oa66T5c9/K4AQGawYF0QIS3h.CjWHyhC', 'funcionario');
+VALUES ('Duarte', 'duarte@gmail.com', '$2y$10$OAZzqz4z.VF..MVQxVGI5Oa66T5c9/K4AQGawYF0QIS3h.CjWHyhC', 'admin');
 
 
 SHOW TABLES;

@@ -15,10 +15,19 @@
         <a class="marca" href="index.php"><span class="marca-icone">⌕</span>AchadosWeb</a>
         <nav><a href="index.php?action=catalogo">Área pública</a><a class="ativo"
                 href="index.php?action=dashboard">Painel da equipe</a></nav>
-        <a class="botao painel-sair" href="index.php?action=logout">Sair</a>
+        <div class="topo-acoes">
+            <a class="botao" href="index.php?action=logout">Sair</a>
+            <a class="botao" href="index.php?action=register">Cadastrar Usuario</a>
+        </div>
     </header>
 
     <main class="pagina">
+        <div class="cabecalho">
+            <?php if (!empty($erro)): ?>
+                <div class="aviso"><?= htmlspecialchars($erro) ?></div>
+            <?php endif; ?>
+
+        </div>
         <div class="cabecalho">
             <h1>Olá, <?= htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8') ?></h1>
         </div>
@@ -35,34 +44,36 @@
 
         <section id="objetos" class="painel-secao">
             <h2>Cadastrar objeto encontrado</h2>
-            <form id="cadastro-objeto" method="POST" action="index.php?action=cadastrarObjeto" enctype="multipart/form-data">
+            <form id="cadastro-objeto" method="POST" action="index.php?action=cadastrarObjeto"
+                enctype="multipart/form-data">
                 <div class="painel-campos">
-                <div class="campo">
-                    <label for="objeto-nome">Nome do objeto</label>
-                    <input id="objeto-nome" name="nome" maxlength="100" required value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>">
-                    
-                </div>
-                <div class="campo">
-                    <label for="objeto-categoria">Categoria</label>
-                    <select id="objeto-categoria" name="categoria" required>
-                        <option value="">Selecione</option>
-                        <?php foreach (['Material', 'Eletrônicos', 'Acessórios', 'Outro'] as $opcao): ?>
-                            <option value="<?= $opcao ?>">
-                                <?= $opcao ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="campo">
-                    <label for="objeto-local">Local encontrado</label>
-                    <input id="objeto-local" name="local" placeholder="Ex.: Biblioteca" maxlength="100" required
-                        value="<?= htmlspecialchars($_POST['local'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                </div>
-                <div class="campo">
-                    <label for="objeto-data">Data em que foi encontrado</label>
-                    <input id="objeto-data" name="dataEncontrado" type="date" required
-                        value="<?= htmlspecialchars($_POST['dataEncontrado'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                </div>
+                    <div class="campo">
+                        <label for="objeto-nome">Nome do objeto</label>
+                        <input id="objeto-nome" name="nome" maxlength="100" required
+                            value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>">
+
+                    </div>
+                    <div class="campo">
+                        <label for="objeto-categoria">Categoria</label>
+                        <select id="objeto-categoria" name="categoria" required>
+                            <option value="">Selecione</option>
+                            <?php foreach (['Material', 'Eletrônicos', 'Acessórios', 'Outro'] as $opcao): ?>
+                                <option value="<?= $opcao ?>">
+                                    <?= $opcao ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="objeto-local">Local encontrado</label>
+                        <input id="objeto-local" name="local" placeholder="Ex.: Biblioteca" maxlength="100" required
+                            value="<?= htmlspecialchars($_POST['local'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                    </div>
+                    <div class="campo">
+                        <label for="objeto-data">Data em que foi encontrado</label>
+                        <input id="objeto-data" name="dataEncontrado" type="date" required
+                            value="<?= htmlspecialchars($_POST['dataEncontrado'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                    </div>
                 </div>
                 <div class="campo">
                     <label for="objeto-descricao">Descrição</label>
@@ -86,7 +97,39 @@
         <section class="painel-conteudo">
             <div class="painel-secao">
                 <h2>Solicitações de devolução</h2>
-                <div id="lista-solicitacoes"></div>
+                <div id="lista-solicitacoes">
+                    <?php if (empty($solicitacoes)): ?>
+                        <p>Nenhuma solicitação recebida.</p>
+                    <?php else: ?>
+                        <?php foreach ($solicitacoes as $solicitacao): ?>
+                            <article class="linha-solicitacao">
+                                <h3><?= htmlspecialchars($solicitacao['nome_solicitante']) ?></h3>
+
+                                <p><strong>Solicitante:</strong>
+                                    <?= htmlspecialchars($solicitacao['nome_solicitante']) ?>
+                                </p>
+
+                                <p><strong>Contato:</strong>
+                                    <?= htmlspecialchars($solicitacao['contato']) ?>
+                                </p>
+
+                                <p><strong>Status:</strong>
+                                    <?= htmlspecialchars($solicitacao['status']) ?>
+                                </p>
+
+                                <button type="button" class="botao btn-analisar" data-id="<?= (int) $solicitacao['id'] ?>"
+                                    data-objeto="<?= htmlspecialchars($solicitacao['nome_objeto'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    data-solicitante="<?= htmlspecialchars($solicitacao['nome_solicitante'], ENT_QUOTES, 'UTF-8') ?>"
+                                    data-vinculo="<?= htmlspecialchars($solicitacao['vinculo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    data-contato="<?= htmlspecialchars($solicitacao['contato'], ENT_QUOTES, 'UTF-8') ?>"
+                                    data-status="<?= htmlspecialchars($solicitacao['status'], ENT_QUOTES, 'UTF-8') ?>"
+                                    data-justificativa="<?= htmlspecialchars($solicitacao['justificativa'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                    Analisar solicitação
+                                </button>
+                            </article>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
                 <p id="mensagem-analise" class="painel-mensagem" role="status"></p>
             </div>
             <aside class="painel-secao">
@@ -125,10 +168,13 @@
             <h3>Justificativa de propriedade</h3>
             <p id="analise-justificativa"></p>
             <p>Confira a justificativa antes de aprovar e reservar o objeto.</p>
-            <form method="dialog" class="solicitacao-acoes">
-                <button value="fechar" class="botao-secundario" autofocus>Fechar</button>
-                <button id="recusar-solicitacao" value="rejeitada" class="botao-vermelho">Recusar</button>
-                <button id="aprovar-solicitacao" value="aprovada" class="botao-verde">Aprovar e reservar</button>
+            <form method="post" class="solicitacao-acoes">
+                <input type="hidden" name="id" id="analise-id">
+                <button type="submit" formmethod="dialog" class="botao-secundario" autofocus>Fechar</button>
+                <button type="submit" formaction="index.php?action=rejeitar_solicitacao"
+                    class="botao-vermelho">Recusar</button>
+                <button type="submit" formaction="index.php?action=aprovar_solicitacao" class="botao-verde">Aprovar e
+                    reservar</button>
             </form>
         </dialog>
     </main>
